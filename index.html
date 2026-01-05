@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial, sans-serif;overflow:hidden}
+
+/* Canvas */
+canvas{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+z-index:0;
+pointer-events:none;
+}
+
+/* Sections */
+section{
+width:100vw;height:100vh;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+position:relative;
+z-index:2;
+}
+
+/* Buttons */
+button{
+padding:12px 26px;
+font-size:16px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* PAGE 1 */
+#page1{
+display:flex;
+background:#8b0000;
+color:white;
+}
+
+/* PAGE 2 */
+#page2{
+background:white;
+color:black;
+}
+
+/* Cake Area */
+.cake-area{
+position:relative;
+margin-top:40px;
+}
+
+.cake{
+width:220px;
+height:140px;
+background:#f5c16c;
+border-radius:10px;
+position:relative;
+}
+
+.cake::before{
+content:"";
+position:absolute;
+bottom:-20px;
+left:0;
+width:100%;
+height:20px;
+background:#e5b15f;
+border-radius:0 0 10px 10px;
+}
+
+/* Candles */
+.candles{
+position:absolute;
+top:-45px;
+width:100%;
+display:flex;
+justify-content:space-evenly;
+font-size:30px;
+animation:flicker .4s infinite alternate;
+}
+
+@keyframes flicker{
+from{opacity:1}
+to{opacity:.6}
+}
+
+/* Table */
+.table{
+width:300px;
+height:25px;
+background:#b30000;
+border-radius:5px;
+margin-top:20px;
+}
+
+/* PAGE 3 */
+#page3{
+background:linear-gradient(#000,#1b1b1b);
+color:white;
+padding:30px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<!-- PAGE 1 -->
+<section id="page1">
+<h1 id="birthdayText" style="display:none;">
+Happy Birthday Hira Rasheed ✨🤍
+</h1>
+<button id="celebrateBtn" style="display:none;" onclick="openCake()">Click to Celebrate</button>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2">
+<h1>Happy Birthday 🤍</h1>
+
+<div class="cake-area">
+  <div class="candles">🕯️ 🕯️ 🕯️ 🕯️ 🕯️</div>
+  <div class="cake"></div>
+</div>
+
+<div class="table"></div>
+
+<button onclick="openMessage()">Blow the Candles</button>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3">
+<h1>✨ For You ✨</h1>
+<p style="max-width:700px;font-size:20px;margin-top:20px;">
+May your life always be filled with happiness, peace and light 🤍  
+May every wish you make today come true ✨  
+Happy Birthday — you are truly special.
+</p>
+</section>
+
+<script>
+/* Sections */
+const p1=document.getElementById("page1");
+const p2=document.getElementById("page2");
+const p3=document.getElementById("page3");
+p1.style.display="flex";
+
+/* Text + Button */
+const text=document.getElementById("birthdayText");
+const btn=document.getElementById("celebrateBtn");
+
+/* Fireworks */
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+let active=true;
+
+function createFirework(){
+if(!active) return;
+for(let i=0;i<150;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:canvas.height,
+vx:(Math.random()-0.5)*10,
+vy:-Math.random()*12,
+life:100
+});
+}
+}
+
+setInterval(createFirework,700);
+
+function animate(){
+ctx.fillStyle="rgba(139,0,0,0.25)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,i)=>{
+p.x+=p.vx;
+p.y+=p.vy;
+p.vy+=0.15;
+p.life--;
+ctx.fillStyle="gold";
+ctx.fillRect(p.x,p.y,3,3);
+if(p.life<=0) particles.splice(i,1);
+});
+
+requestAnimationFrame(animate);
+}
+animate();
+
+/* After 10 seconds */
+setTimeout(()=>{
+text.style.display="block";
+active=false;
+setTimeout(()=>btn.style.display="inline-block",1000);
+},10000);
+
+/* Navigation */
+function openCake(){
+canvas.style.display="none";
+p1.style.display="none";
+p2.style.display="flex";
+}
+
+function openMessage(){
+p2.style.display="none";
+p3.style.display="flex";
+}
+
+/* Resize fix */
+window.addEventListener("resize",()=>{
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+});
+</script>
+
+</body>
+  </html>
